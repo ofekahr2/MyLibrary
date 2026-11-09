@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "666318421094",
+    "project_id": "mylibrary-ofek",
+    "storage_bucket": "mylibrary-ofek.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:666318421094:android:f507750d6ac8a5385c41a7",
+        "android_client_info": {
+          "package_name": "com.example.mylibrary"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwHC_ASydeK2ORiaHg08l2O1PEqfPDb0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
