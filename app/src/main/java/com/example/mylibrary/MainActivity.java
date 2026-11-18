@@ -24,9 +24,8 @@ import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
     FirebaseFirestore db;
-    EditText etBook, etAuthor, etPages;
+    EditText etBook, etAuthor, etPages, etRead;
     TextView tvStatus;
-    String loadedTitle = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +43,7 @@ public class MainActivity extends AppCompatActivity {
         etAuthor = findViewById(R.id.etAuthor);
         etPages = findViewById(R.id.etPages);
         tvStatus = findViewById(R.id.tvStatus);
+        etRead = findViewById(R.id.etRead);
 
         Button btnSave = findViewById(R.id.btnSave);
         Button btnLoad = findViewById(R.id.btnLoad);
@@ -61,6 +61,10 @@ public class MainActivity extends AppCompatActivity {
                 }
                 if (etPages.getText().toString().trim().isEmpty()) {
                     etPages.setError("יש למלא מספר עמודים");
+                    return;
+                }
+                if (etRead.getText().toString().trim().isEmpty()) {
+                    etRead.setError("יש למלא מספר עמודים שקראתם");
                     return;
                 }
                 Map<String, Object> book = new HashMap<>();
@@ -87,14 +91,44 @@ public class MainActivity extends AppCompatActivity {
             }
 
         });
+        btnLoad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                loadBook();
+            }
+        });
+
+        loadBook();
+    }
+
+    private void loadBook() {
+        tvStatus.setText("טוען...");
+
         db.collection("books").document("current").get()
                 .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
                     @Override
                     public void onSuccess(DocumentSnapshot doc) {
-                        loadedTitle = doc.getString("title");
+                        if (!doc.exists()) {
+                            tvStatus.setText("עוד אין ספר שמור");
+                            return;
+                        }
+                        etBook.setText(doc.getString("title"));
+                        etAuthor.setText(doc.getString("author"));
+                        tvStatus.setText("נטען מהענן");
+
+                        Long pages = doc.getLong("pages");
+                        if (pages != null) {
+                            etPages.setText(String.valueOf(pages));
+                        } else {
+                            etPages.setText("");
+                        }
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        tvStatus.setText("הטעינה נכשלה: " + e.getMessage());
                     }
                 });
-
-        tvStatus.setText("נטען: " + loadedTitle);
     }
 }
