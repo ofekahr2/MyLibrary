@@ -27,18 +27,20 @@
         android:layout_height="wrap_content"
         android:hint="שם הסופר"
         android:inputType="text"/>
-    <EditText
-        android:id="@+id/etRead"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="מספר העמודים שקראתי"
-        android:inputType="number"
-        android:maxLength="4"/>
+
     <EditText
         android:id="@+id/etPages"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="מספר עמודים"
+        android:inputType="number"
+        android:maxLength="4"/>
+
+    <EditText
+        android:id="@+id/etRead"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="מספר העמודים שקראתי"
         android:inputType="number"
         android:maxLength="4"/>
     <Button

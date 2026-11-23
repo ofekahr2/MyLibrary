@@ -66,11 +66,15 @@ public class MainActivity extends AppCompatActivity {
                 if (etRead.getText().toString().trim().isEmpty()) {
                     etRead.setError("יש למלא מספר עמודים שקראתם");
                     return;
+                } else if (Integer.parseInt(etRead.getText().toString().trim()) < 0 || Integer.parseInt(etRead.getText().toString().trim()) > Integer.parseInt(etPages.getText().toString().trim())) {
+                    etRead.setError("יש למלא מספר עמודים חוקי");
+                    return;
                 }
                 Map<String, Object> book = new HashMap<>();
                 book.put("title", etBook.getText().toString().trim());
                 book.put("author", etAuthor.getText().toString().trim());
                 book.put("pages", Integer.parseInt(etPages.getText().toString().trim()));
+                book.put("read", Integer.parseInt(etRead.getText().toString().trim()));
 
                 tvStatus.setText("שומר...");
 
@@ -106,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
 
         db.collection("books").document("current").get()
                 .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+
                     @Override
                     public void onSuccess(DocumentSnapshot doc) {
                         if (!doc.exists()) {
@@ -121,6 +126,12 @@ public class MainActivity extends AppCompatActivity {
                             etPages.setText(String.valueOf(pages));
                         } else {
                             etPages.setText("");
+                        }
+                        Long read = doc.getLong("read");
+                        if (read != null) {
+                            etRead.setText(String.valueOf(read));
+                        } else {
+                            etRead.setText("");
                         }
                     }
                 })
