@@ -64,6 +64,18 @@
         android:text="לא נשמר כלום"
         android:textSize="18sp"
         android:gravity="center"/>
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="התנתקות"/>
+    <TextView
+        android:id="@+id/tvUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:text="מחובר כ"/>
 
 
 
